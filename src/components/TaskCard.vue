@@ -61,7 +61,7 @@ function deleteTask() {
 }
 
 button {
-  padding: 8px 14px;
+  padding: 8px 14px;  
   margin-right: 10px;
   border: none;
   border-radius: 6px;
