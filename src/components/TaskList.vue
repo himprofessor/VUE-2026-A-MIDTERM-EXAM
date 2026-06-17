@@ -10,7 +10,12 @@
                     {{ task.completed ? 'Completed' : 'Pending' }}
                 </span>
             </div>
-            <button @click="$emit('delete-task', task.id)">Delete</button>
+            <div class="task-actions">
+                <button :class="task.completed ? 'btn-undo' : 'btn-complete'" @click="$emit('toggle-status', task.id)">
+                    {{ task.completed ? 'Undo' : 'Complete' }}
+                </button>
+                <button @click="$emit('delete-task', task.id)">Delete</button>
+            </div>
         </div>
         <p v-if="tasks.length === 0" class="empty">No tasks found.</p>
 
@@ -24,5 +29,6 @@ defineProps({
         required: true
     }
 });
-defineEmits(['delete-task']);
+defineEmits(['delete-task', 'toggle-status']);
 </script>
+delete

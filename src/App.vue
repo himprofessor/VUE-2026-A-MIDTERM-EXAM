@@ -11,7 +11,8 @@
     </header>
 
     <main>
-      <TaskList :tasks="tasks" @delete-task="deleteTask" />
+      <TaskList :tasks="tasks" @delete-task="deleteTask" @toggle-status="toggleTaskStatus" 
+ />
     </main>
 
   </div>
@@ -53,6 +54,15 @@ function deleteTask(id) {
   if (selectedTask.value?.id === id) {
     selectedTask.value = null
   }
+}
+
+function toggleTaskStatus(id) {
+  tasks.value = tasks.value.map(task => {
+    if (task.id === id) {
+      return { ...task, completed: !task.completed };
+    }
+    return task;
+  });
 }
 </script>
 
