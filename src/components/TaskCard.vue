@@ -44,7 +44,7 @@ const completeTask = () => {
         <button v-if="!props.task.completed" 
                 :disabled="submitState === 'completed'
                 "@click="completeTask">{{ buttonTask }}</button>
-        <button @click="deleteTask">Delete</button>
+        <button @click="deleteTask" class="delete">Delete</button>
     </div>
 </BaseCard>
 </template>
@@ -73,4 +73,9 @@ const completeTask = () => {
     padding: 2px 6px;
     border-radius:8px;
 }
+button{
+    padding: 12px;
+    
+}
+
 </style>
