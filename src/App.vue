@@ -28,6 +28,7 @@ const tasks = ref([
 const handleTaskDelete = (id) => {
   tasks.value = tasks.value.filter(task => task.id !== id)
 }
+
 //Task Complete
 const handleTaskComplete = (id) => {
   const task = tasks.value.find(t => t.id === id)
