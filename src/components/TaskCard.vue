@@ -22,7 +22,7 @@ const buttonTask = computed(() => {
 const deleteTask = (id) => {
   if (confirm('Are you sure you want to delete this task?')) {
     tasks.value = tasks.value.filter(task => task.id !== id)
-    emit('delete', id)
+     emit('delete', props.task.id) 
   }
 }
 
@@ -44,7 +44,7 @@ const completeTask = () => {
         <button v-if="!props.task.completed" 
                 :disabled="submitState === 'completed'
                 "@click="completeTask">{{ buttonTask }}</button>
-        <button @click="deleteTask(task.id)">Delete</button>
+        <button @click="deleteTask">Delete</button>
     </div>
 </BaseCard>
 </template>
