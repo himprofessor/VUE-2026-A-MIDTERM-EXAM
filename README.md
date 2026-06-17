@@ -132,7 +132,7 @@ Your finished application should contain the following parts. Use this wireframe
 
 ## 🧱 5. Required Components
 
-Organize your project using the structure below. Each component has **one clear responsibility** — this is good practice and part of your grade.
+Organize your project using the structure below. Each component has **one clear responsibility** — this is good practice and part of your grade.      
 
 ```text
 src/
