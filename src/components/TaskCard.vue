@@ -10,9 +10,10 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['delete, complete'])
+//Status
 const submitState = ref('idle');
 const buttonTask = computed(() => {
-  if (submitState.value === 'pending') return 'Pending...'
+  if (submitState.value === 'pending') 
   if (submitState.value === 'completed') return 'Completed'
   return 'Submit'
 })

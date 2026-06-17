@@ -45,7 +45,7 @@ const sum = computed(() => tasks.value.filter(ts => ts.completed).length + tasks
 
 <template>
 <div class="app-container">
-   <div>
+   <div class="header">
     <h1>My Task </h1>
     <p>Completed Tasks: {{ completedCount }}</p>
     <p>Pending Tasks: {{ pendingCount }}</p>
@@ -58,4 +58,9 @@ const sum = computed(() => tasks.value.filter(ts => ts.completed).length + tasks
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.header h1{
+  color: rgb(9, 9, 86);
+  font-family: 'popins', Arial, Helvetica, sans-serif;
+}
+</style>
