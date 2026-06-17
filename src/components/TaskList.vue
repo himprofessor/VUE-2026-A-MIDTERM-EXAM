@@ -18,4 +18,21 @@ defineProps({
 });
 defineEmits(['delete-task', 'toggle-status']);
 </script>
-delete
+
+<style scoped>
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.empty {
+  color: #adb5bd;
+  font-style: italic;
+  text-align: center;
+  padding: 32px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+</style>
