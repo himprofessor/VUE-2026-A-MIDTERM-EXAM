@@ -1,6 +1,6 @@
 <template>
   <div class="base-card">
-    <slot></slot>
+    <slot>DO YOUR PRICE TASKs</slot>
   </div>
 </template>
 
@@ -16,6 +16,11 @@
 }
 
 .base-card:hover {
-  transform: translateY(-2px);
+    background-color: antiquewhite;
+    background-image: url('https://i.pinimg.com/originals/ba/49/67/ba49672351ba981dca8f9623c16f06bd.gif');
+    background-repeat: no-repeat;
+    background-position:  center; 
+    background-size: 350px;
+  transform: translateY(-5px);
 }
 </style>

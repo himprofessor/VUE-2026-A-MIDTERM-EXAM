@@ -23,6 +23,7 @@ const emit = defineEmits<{
 <template>
 
   <BaseCard>
+
     <div class="task-card-content">
       <div class="task-info">
         <h3 :class="{ 'text-completed': task.completed }">{{ task.title }}</h3>
