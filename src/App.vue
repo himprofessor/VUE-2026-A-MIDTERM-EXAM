@@ -43,11 +43,26 @@ function deleteTask(id) {
 </script>
 
 <template>
-  <h1>📋 My Tasks</h1>
+  <div class="container">
+    <h1>📋 My Tasks</h1>
 
-  <TaskList
-    :tasks="tasks"
-    @complete-task="completeTask"
-    @delete-task="deleteTask"
-  />
+    <TaskList
+      :tasks="tasks"
+      @complete-task="completeTask"
+      @delete-task="deleteTask"
+    />
+  </div>
 </template>
+
+<style>
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+</style>

@@ -24,7 +24,7 @@ const emit = defineEmits([
 
   </div>
 
-  <div v-else>
+  <div v-else class="empty-state">
 
     <h2>🎉 No tasks left!</h2>
 
@@ -32,3 +32,12 @@ const emit = defineEmits([
 
   </div>
 </template>
+
+<style scoped>
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+}
+</style>

@@ -21,23 +21,68 @@ function deleteTask() {
 
 <template>
   <BaseCard>
-    <h3>{{ task.title }}</h3>
+    <div class="task-header">
+          <h3>{{ task.title }}</h3>
 
-    <p v-if="task.completed">
-      Status: Completed
-    </p>
+    <span v-if="task.completed" class="badge completed">
+      Completed
+    </span>
 
-    <p v-else>
-      Status: Pending
-    </p>
+    <span v-else class="badge pending">
+      Pending
+    </span>
 
-    <button @click="completeTask">
+    <button class="complete-btn" @click="completeTask">
       Complete
     </button>
 
-    <button @click="deleteTask">
+    <button class="delete-btn" @click="deleteTask">
       Delete
     </button>
+    </div>
   </BaseCard>
 </template>
 
+<style scoped>
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.completed {
+  background: #d4edda;
+}
+
+.pending {
+  background: #fff3cd;
+}
+
+button {
+  padding: 8px 14px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.complete-btn {
+  background: #28a745;
+  color: white;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+}
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions {
+  margin-top: 15px;
+}
+</style>
