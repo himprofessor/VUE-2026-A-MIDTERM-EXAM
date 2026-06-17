@@ -1,0 +1,57 @@
+<script setup>
+import BaseCard from './BaseCard.vue';
+import { ref, computed } from 'vue';
+
+const props = defineProps({
+    task: {
+        type: Object,
+        required: true
+    },
+})
+const emit = defineEmits(['Delete, Complete'])
+const submitState = ref('idle');
+const buttonTask = computed(() => {
+  if (submitState.value === 'pending') return 'Pending...'
+  if (submitState.value === 'completed') return 'Completed'
+  return 'Submit'
+})
+
+
+const deleteTask = (id) => {
+  if (confirm('Are you sure you want to delete this task?')) {
+    tasks.value = tasks.value.filter(task => task.id !== id)
+    emit('delete', id)
+  }
+}
+
+const completeTask = () => {
+  submitState.value = 'completed'
+  emit('complete', props.task.id)
+}
+
+</script>
+
+<template>
+
+<BaseCard>
+    <div class="card-content">
+        <h3>{{ props.task.title }}</h3>
+        <span v-if="props.task.completed !== true">Pending</span>
+        <span v-else>Completed</span>
+       <button v-if="!props.task.completed" 
+                :disabled="submitState === 'completed'" 
+                 @click="completeTask">{{ buttonTask }}</button>
+        <button @click="deleteTask">Delete</button>
+    </div>
+</BaseCard>
+</template>
+
+<style scoped>
+.card-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 2px;
+  border-color: black;
+}
+</style>
