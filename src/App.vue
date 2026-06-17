@@ -75,7 +75,7 @@ const pendingTasksCount = computed(() => {
 <template>
   <div class="container">
     <h1>My Tasks</h1>
-<p v-if="tasks.length > 0">You have {{ pendingTasksCount }} tasks today</p>    <p v-else>No tasks planned for today</p>
+<p v-if="tasks.length > 0">You have {{ pendingTasksCount }} tasks today</p>
 
     <div v-if="successMessage" class="alert-success">
       {{ successMessage }}
@@ -97,8 +97,8 @@ const pendingTasksCount = computed(() => {
         @delete-task="deleteTask"
         @complete-task="completeTask"
       />
-      <h2>🎉 No tasks left!</h2>
-      <p>Enjoy your free time or add a new task above.</p>
+      <h2>No tasks left</h2>
+      <p>Enjoy your free time.</p>
     </div>
   </div>
 </template>
