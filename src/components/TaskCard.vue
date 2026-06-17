@@ -39,8 +39,8 @@ const completeTask = () => {
 <BaseCard>
     <div class="card-content">
         <h3>{{ props.task.title }}</h3>
-        <span v-if="props.task.completed !== true">Pending</span>
-        <span v-else>Completed</span>
+        <span v-if="props.task.completed !== true" class="pending">Pending</span>
+        <span v-else class="completed">Completed</span>
         <button v-if="!props.task.completed" 
                 :disabled="submitState === 'completed'
                 "@click="completeTask">{{ buttonTask }}</button>
@@ -60,5 +60,17 @@ const completeTask = () => {
 }
 .card-content button{
     padding: 6px;
+}
+.card-content .pending{
+    background: #9d15155f;
+    color: white;
+   padding: 2px 6px;
+    border-radius:8px;
+}
+.card-content .completed{
+    background: #127c0c5f;
+    color: white;
+    padding: 2px 6px;
+    border-radius:8px;
 }
 </style>
