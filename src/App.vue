@@ -1,6 +1,16 @@
 <script setup>
 import { ref } from "vue";
 import TaskList from './components/TaskList.vue';
+
+const selectedTask = ref(null)
+
+function deleteTask(task){
+  selectedTask.value = task
+}
+
+function completeTask(task){
+  selectedTask.value = task
+}
 const tasks = ref([
   {
     id: 1,
@@ -27,6 +37,6 @@ const tasks = ref([
 
 <template>
   <h1>📋 My Tasks</h1>
-  <p>You have 3 tasks today</p>
-  <TaskList :tasks="tasks"/>
+  <p>You have 4 tasks today</p>
+  <TaskList :tasks="tasks" @delete="deleteTask" @complete="completeTask"/>
 </template>
