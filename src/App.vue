@@ -6,20 +6,22 @@
           <h1 class="title">MY Tasks</h1>
           <p class="subtitle">Passerelles Numériques Cambodia</p>
         </div>
-        <span class="counter">You have {{ tasks.length }} tasks today </span>
+        <span class="counter">
+          <span v-if="pendingTasksCount === 0">All done!</span>
+          <span v-else>{{ pendingTasksCount }} tasks left to do</span>
+        </span>
       </div>
     </header>
 
     <main>
-      <TaskList :tasks="tasks" @delete-task="deleteTask" @toggle-status="toggleTaskStatus" 
- />
+      <TaskList :tasks="tasks" @delete-task="deleteTask" @toggle-status="toggleTaskStatus" />
     </main>
 
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 import TaskList from './components/TaskList.vue';
 
@@ -64,6 +66,9 @@ function toggleTaskStatus(id) {
     return task;
   });
 }
+const pendingTasksCount = computed(() => {
+  return tasks.value.filter(task => !task.completed).length
+})
 </script>
 
 <style scoped>
