@@ -10,6 +10,9 @@
       </div>
     </header>
 
+    <main>
+      <TaskList :tasks="tasks" @delete-task="deleteTask" />
+    </main>
 
   </div>
 </template>
@@ -17,7 +20,9 @@
 <script setup>
 import { ref } from 'vue'
 
-const tasks = [
+import TaskList from './components/TaskList.vue';
+
+const tasks = ref([
   {
     id: 1,
     title: "Finish Vue homework",
@@ -38,7 +43,17 @@ const tasks = [
     title: "Read one chapter of a book",
     completed: false
   }
-]; 
+]);
+
+const selectedTask = ref(null)
+
+function deleteTask(id) {
+  tasks.value = tasks.value.filter(t => t.id !== id)
+
+  if (selectedTask.value?.id === id) {
+    selectedTask.value = null
+  }
+}
 </script>
 
 <style scoped></style>
