@@ -1,6 +1,6 @@
 <script setup>
 import TaskList from './components/TaskList.vue';
-import{ref} from 'vue';
+import{ref,computed} from 'vue';
 const tasks = ref([
   {
     id: 1,
@@ -21,12 +21,14 @@ const tasks = ref([
     id: 4,
     title: "Read one chapter of a book",
     completed: false
-  }
+  },
 ])
 
+//Task Delete
 const handleTaskDelete = (id) => {
   tasks.value = tasks.value.filter(task => task.id !== id)
 }
+//Task Complete
 const handleTaskComplete = (id) => {
   const task = tasks.value.find(t => t.id === id)
   if (task) {
@@ -34,11 +36,21 @@ const handleTaskComplete = (id) => {
   }
 }
 
+//Count the task 
+const completedCount = computed(() => tasks.value.filter(ts => ts.completed).length)
+const pendingCount = computed(() => tasks.value.filter(ts => !ts.completed).length)
+const sum = computed(() => tasks.value.filter(ts => ts.completed).length + tasks.value.filter(ts => !ts.completed).length)
+
 </script>
 
 <template>
 <div class="app-container">
+   <div>
     <h1>My Task </h1>
+    <p>Completed Tasks: {{ completedCount }}</p>
+    <p>Pending Tasks: {{ pendingCount }}</p>
+    <p>Total All Tasks: {{ sum }}</p>
+  </div>
     <TaskList 
       :tasks="tasks" 
       @delete-task="handleTaskDelete"

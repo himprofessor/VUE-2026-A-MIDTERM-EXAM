@@ -8,9 +8,7 @@ const props = defineProps({
   }
 })
 
-
 const emit = defineEmits(['delete-task', 'complete-task'])
-
 
 </script>
 

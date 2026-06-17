@@ -8,7 +8,8 @@ const props = defineProps({
         required: true
     },
 })
-const emit = defineEmits(['Delete, Complete'])
+
+const emit = defineEmits(['delete, complete'])
 const submitState = ref('idle');
 const buttonTask = computed(() => {
   if (submitState.value === 'pending') return 'Pending...'
@@ -16,7 +17,7 @@ const buttonTask = computed(() => {
   return 'Submit'
 })
 
-
+//Delete Task
 const deleteTask = (id) => {
   if (confirm('Are you sure you want to delete this task?')) {
     tasks.value = tasks.value.filter(task => task.id !== id)
@@ -24,6 +25,7 @@ const deleteTask = (id) => {
   }
 }
 
+//Complete Task
 const completeTask = () => {
   submitState.value = 'completed'
   emit('complete', props.task.id)
@@ -38,10 +40,10 @@ const completeTask = () => {
         <h3>{{ props.task.title }}</h3>
         <span v-if="props.task.completed !== true">Pending</span>
         <span v-else>Completed</span>
-       <button v-if="!props.task.completed" 
-                :disabled="submitState === 'completed'" 
-                 @click="completeTask">{{ buttonTask }}</button>
-        <button @click="deleteTask">Delete</button>
+        <button v-if="!props.task.completed" 
+                :disabled="submitState === 'completed'
+                "@click="completeTask">{{ buttonTask }}</button>
+        <button @click="deleteTask(task.id)">Delete</button>
     </div>
 </BaseCard>
 </template>
@@ -49,9 +51,10 @@ const completeTask = () => {
 <style scoped>
 .card-content {
   display: flex;
+  padding: 12px;
+  margin: 6px;
   align-items: center;
   gap: 20px;
-  border: 2px;
-  border-color: black;
+  border: 1px solid black;
 }
 </style>
