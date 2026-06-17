@@ -58,4 +58,7 @@ const completeTask = () => {
   gap: 20px;
   border: 1px solid black;
 }
+.card-content button{
+    padding: 6px;
+}
 </style>
