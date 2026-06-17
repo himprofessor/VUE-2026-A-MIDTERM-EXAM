@@ -1,0 +1,44 @@
+:scope
+.task-list {
+  width: 100%;
+}
+
+.task-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 6px;
+}
+
+.sub {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+}

@@ -1,0 +1,101 @@
+
+:scope
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  line-height: 1.4;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.title.done {
+  color: #15a31c;
+  text-decoration: line-through;
+}
+
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge--pending {
+  background: #fad89b;
+  color: #b45309;
+}
+
+.badge--done {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--complete {
+  background: #3a32cc;
+  color: #fff;
+}
+
+.btn--complete:hover:not(:disabled) {
+  background: #574fd6;
+}
+
+.btn--complete:disabled {
+  background: #dbe0e7;
+  color: #3b3c3f;
+  cursor: not-allowed;
+}
+.btn--complete:disabled:hover{
+  background-color: #cdd1dd;
+  color: #222524;
+}
+
+.btn--delete {
+  background: #e3b6b6;
+  color: #b91c1c;
+}
+
+.btn--delete:hover {
+  background: #fecaca;
+}
